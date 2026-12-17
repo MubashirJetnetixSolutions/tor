@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --tor-bg: #070709;
+  --tor-surface: #0D0D10;
+  --tor-card: #101013;
+  --tor-card-elevated: #151519;
+  --tor-border: #1E1E25;
+  --tor-border-strong: #2A2A34;
+  --tor-text: #FFFFFF;
+  --tor-text-secondary: #A1A1AA;
+  --tor-text-muted: #71717A;
+  --tor-purple: #8B5CF6;
+  --tor-purple-light: #A78BFA;
+  --tor-purple-glow: #8F5CF5;
+  --tor-lime: #9CE148;
+  --tor-coral: #E04B2B;
+}
+
+@theme inline {
+  --color-background: var(--tor-bg);
+  --color-foreground: var(--tor-text);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--tor-bg);
+  color: var(--tor-text);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mockup-accurate card surface with diagonal corner border shade (top-left & bottom-right) */
+.tor-card-surface {
+  position: relative;
+  cursor: pointer;
+  background: linear-gradient(180deg, #121215 0%, #0d0d10 100%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.tor-card-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 32%,
+      rgba(255, 255, 255, 0.04) 68%,
+      rgba(255, 255, 255, 0.18) 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Mockup-accurate diagonal hatched cell pattern */
+.tor-hatch {
+  background-color: #16161b;
+  background-image: repeating-linear-gradient(-45deg,
+      #26262f 0px,
+      #26262f 1.5px,
+      #141419 1.5px,
+      #141419 4.5px);
+}
+
+/* Mockup-accurate subtle dot matrix for line chart */
+.tor-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #23232c;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #343442;
+}
